@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Викторина</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      --text: #2c3e50;
+      --card: rgba(255, 255, 255, 0.7);
+      --button: #3498db;
+      --button-hover: #2980b9;
+    }
+
+    .dark-theme {
+      --bg: linear-gradient(135deg, #1e1e2f, #000000);
+      --text: #ecf0f1;
+      --card: rgba(44, 62, 80, 0.8);
+      --button: #6c5ce7;
+      --button-hover: #a29bfe;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.5s ease, color 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    #timer {
+      font-size: 20px;
+      font-weight: bold;
+      background-color: var(--card);
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    .question {
+      background-color: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      animation: slideUp 0.6s ease;
+    }
+
+    p {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: var(--button);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: var(--button-hover);
+      transform: scale(1.05);
+    }
+
+    #result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      from { background-color: rgba(255,255,255,0.7); }
+      to { background-color: rgba(255,255,255,0.9); }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .question { padding: 15px; }
+      button { font-size: 14px; padding: 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 Добро пожаловать в Викторину 🌟</h1>
+  <div id="timer">Осталось времени: <span id="time">60</span> секунд</div>
+
+  <button onclick="toggleTheme()" id="themeBtn">🌙 Тёмная тема</button>
+  <button onclick="checkAnswers()" id="checkBtn">✅ Проверить ответы</button>
+  <button onclick="restartQuiz()">🔄 Начать заново</button>
+
+  <div class="question" id="q1">
+    <p>1. Какой элемент обозначается символом Fe?</p>
+    <label><input type="radio" name="q1" value="A"> Фтор</label>
+    <label><input type="radio" name="q1" value="B"> Железо</label>
+    <label><input type="radio" name="q1" value="C"> Франций</label>
+    <label><input type="radio" name="q1" value="D"> Фосфор</label>
+  </div>
+
+  <div class="question" id="q2">
+    <p>2. Какая страна имеет самую большую площадь?</p>
+    <label><input type="radio" name="q2" value="A"> Канада</label>
+    <label><input type="radio" name="q2" value="B"> Китай</label>
+    <label><input type="radio" name="q2" value="C"> Россия</label>
+    <label><input type="radio" name="q2" value="D"> США</label>
+  </div>
+
+  <div class="question" id="q3">
+    <p>3. Кто режиссёр фильма "Интерстеллар"?</p>
+    <label><input type="radio" name="q3" value="A"> Стивен Спилберг</label>
+    <label><input type="radio" name="q3" value="B"> Кристофер Нолан</label>
+    <label><input type="radio" name="q3" value="C"> Джеймс Кэмерон</label>
+    <label><input type="radio" name="q3" value="D"> Мартин Скорсезе</label>
+  </div>
+
+  <div class="question" id="q4">
+  <p>4. Кто написал роман «Преступление и наказание»?</p>
+  <label><input type="radio" name="q4" value="A"> Лев Толстой</label>
+  <label><input type="radio" name="q4" value="B"> Фёдор Достоевский</label>
+  <label><input type="radio" name="q4" value="C"> Александр Пушкин</label>
+  <label><input type="radio" name="q4" value="D"> Николай Гоголь</label>
+</div>
+
+<div class="question" id="q5">
+  <p>5. Как называется процесс превращения воды в пар?</p>
+  <label><input type="radio" name="q5" value="A"> Конденсация</label>
+  <label><input type="radio" name="q5" value="B"> Испарение</label>
+  <label><input type="radio" name="q5" value="C"> Сублимация</label>
+  <label><input type="radio" name="q5" value="D"> Замерзание</label>
+</div>
+
+  <p id="result"></p>
+
+  <script>
+    let countdown;
+    let timeLeft = 60;
+
+    function startTimer() {
+      clearInterval(countdown);
+      timeLeft = 60;
+      document.getElementById("time").textContent = timeLeft;
+
+      countdown = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          document.getElementById("checkBtn").disabled = true;
+          document.getElementById("result").textContent = "⏰ Время вышло!";
+        }
+      }, 1000);
+    }
+
+    function checkAnswers() {
+      const answers = { q1: "B", q2: "C", q3: "B", q4: "B", q5: "B" };
+      let score = 0;
+
+      for (let key in answers) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        if (selected && selected.value === answers[key]) {
+          score++;
+        }
+      }
+
+      document.getElementById("result").textContent = `Ты набрал ${score} из ${Object.keys(answers).length} баллов! 🎉`;
+    }
+
+    function restartQuiz() {
+      startTimer();
+      document.getElementById("result").textContent = "";
+      document.getElementById("checkBtn").disabled = false;
+      document.querySelectorAll("input[type='radio']").forEach(r => r.checked = false);
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark-theme");
+      const themeBtn = document.getElementById("themeBtn");
+      themeBtn.textContent = document.body.classList.contains("dark-theme")
+        ? "🌞 Светлая тема"
+        : "🌙 Тёмная тема";
+    }
+
+    window.onload = startTimer;
+  
+  </script>
+  
+</body>
+</html>
+
+<img src="avatar.jpg" alt="Аватар">
